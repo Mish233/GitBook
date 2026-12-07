@@ -6,12 +6,12 @@ site:
       key: documentation
       title: 文档
       path: documentation
+      default: true
       children:
         - type: space
           key: docs-zh
           title: 简体中文
           path: docs
-          default: true
           content:
             directory: ./docs/zh
             language: zh
