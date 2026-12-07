@@ -1,0 +1,17 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: 文档
+  structure:
+    - type: section
+      key: documentation
+      title: 文档
+      path: documentation
+      children:
+        - type: space
+          key: docs-zh
+          title: 简体中文
+          path: docs
+          default: true
+          content:
+            directory: ./docs/zh
+            language: zh
