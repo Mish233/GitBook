@@ -1,7 +1,7 @@
 # Rust标准库：MPMC/MPSC实现  
 >**Reference**：
 [Std::Sync::mpmc](https://doc.rust-lang.org/std/sync/mpmc/index.html),
-[Std::Sync::mpsc](https://doc.rust-lang.org/std/sync/mpmc/index.html)
+[Std::Sync::mpsc](https://doc.rust-lang.org/std/sync/mpsc/index.html)
 
 Channel是Rust的Sync模块的mpsc子模块（后文均大写处理）所提供的抽象概念  
 其中MPSC的全称为“Multip-producer-Single-consumer”  
