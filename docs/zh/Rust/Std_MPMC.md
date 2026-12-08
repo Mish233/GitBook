@@ -1,4 +1,8 @@
 # Rust标准库：MPMC/MPSC实现  
+>**Reference**：
+[Std::Sync::mpmc](https://doc.rust-lang.org/std/sync/mpmc/index.html),
+[Std::Sync::mpsc](https://doc.rust-lang.org/std/sync/mpmc/index.html)
+
 Channel是Rust的Sync模块的mpsc子模块（后文均大写处理）所提供的抽象概念  
 其中MPSC的全称为“Multip-producer-Single-consumer”  
 因此整个Channel被抽象为两个单位结构  
@@ -9,13 +13,13 @@ Channel是Rust的Sync模块的mpsc子模块（后文均大写处理）所提供�
 即.channel()，最终会输出一个元组(Sender, Receier)，各自对应一个所有者  
   
 对于MPSC而言的Sender的结构如下所示  
-```
+``` rust
 struct Sender<T> {  
     inner:mpmc::Sender<T>,  
 }  
 ```
 如我们所见，MPSC的Sender在实际上映射了MPMC所定义的Sender结构  
-（此处前提建立在Rust1.60版本以后，如果为早期版本则MPSC是机制完整的）  
+（此处前提建立在Rust1.60版本以后，如果为早期版本则MPSC是机制完整的，独立实现的，并且没有MPMC）  
 其中MPMC的全称为“Multip-producer-Multip-consumer”  
 而MPSC是MPMC的特化情景——假设“有且仅有唯一的consumer”  
 这里，RustStd为自己所定义的MPSC/MPMC分别做了对应的定义  
@@ -209,6 +213,7 @@ List即链表的使用——将数据存储到一个Node节点，节点内包括
   或者我们假设某个Sender接受所有的Receiver的写请求  
   然后我们怎么确认有多少个并发的Sender响应了目标呢  
   这对于目标Receiver是同理的  
+
 但是，Zero也同样不使用SyncWaker，串行化的Waker  
 于是，我们分为两个使用情景  
 - Channel串行化，SyncWaker串行化导致的二次串行  
@@ -253,13 +258,13 @@ List即链表的使用——将数据存储到一个Node节点，节点内包括
 于是，这就是我们所看到的Zero情景下的Channel细节	    
   
 现在让我们回到对Sender的讨论。MPMC的Sender结构如下所示  
-```
+``` rust
 struct Sender<T> {  
     flavor: SenderFlavor<T>,  
 }  
 ```
 其中SenderFlavor是一个Enum类型  
-```
+``` rust
 enum SenderFlavor<T> {  
     Array(counter::Sender<array::Channel<T>>),  
     List(counter::Sender<list::Channel<T>>),  
@@ -267,7 +272,7 @@ enum SenderFlavor<T> {
 }  
 ```
 而counter是整个mpmc流程的核心结构，如下所示  
-```
+``` rust
 struct Counter<C> {  
     senders: Atomic<usize>,  
     receivers: Atomic<usize>,  
@@ -346,19 +351,19 @@ struct Counter<C> {
 在上文对Sender的陈述中，我们无形中经历了mpmc最为核心的Channel机制  
 因此，在后文的Receiver阐述中，我们假设读者对mpmc的核心机制有大致的认知  
 MPSC的Receiver毫无疑问是MPMC的封装  
-```
+``` rust
 struct Receiver<T> {  
     inner: mpmc::Receiver<T>,  
 }  
 ```
 而MPMC的Receiver又封装了它的Flavor  
-```
+``` rust
 struct Receiver<T> {  
     flavor: ReceiverFlavor<T>,  
 }  
 ```
 而Receiver的Flavor又对应了上述的三大情景  
-```
+``` rust
 enum ReceiverFlavor<T> {  
     Array(counter::Receiver<array::Channel<T>>),  
     List(counter::Receiver<list::Channel<T>>),  
