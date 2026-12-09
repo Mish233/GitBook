@@ -1,2 +1,2 @@
-# Rust索引
+# Rust
 Index
