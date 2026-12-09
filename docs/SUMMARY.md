@@ -6,8 +6,5 @@
   - [Option&Result](docs/zh/Rust/Std_Option&Result)
 
 ## Trivial Section
-- [TrivialIndex](docs/zh/TrivialSection/README.md)
-
-## HelloWorld
 - [README](README.md)
-  -[HelloWorld](docs/zh/HelloWorld.md) 
+- [TrivialIndex](docs/zh/TrivialSection/README.md)
