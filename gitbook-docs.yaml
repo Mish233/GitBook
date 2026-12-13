@@ -1,10 +1,10 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
-  title: 文档
+  title: Mish233_GitBook
   structure:
     - type: section
       key: documentation
-      title: 文档
+      title: Mish233_GitBook
       path: documentation
       default: true
       children:
