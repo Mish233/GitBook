@@ -9,3 +9,5 @@
 ## Trivial Section
 - [README](README.md)
 - [TrivialIndex](docs/zh/TrivialSection/README.md)
+  - [为何你仍须要尝试自行编写文档](/docs/zh/TrivialSection/为何你仍需要尝试自行编写文档.md)
+  - [统治时间，不是被时间统治](/docs/zh/TrivialSection/统治时间，不是被时间统治.md)
