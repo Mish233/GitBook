@@ -2,6 +2,7 @@
 
 ## Rust Section
 - [RustIndex](docs/zh/Rust/README.md)
+  - [Concurrent](docs/zh/Rust/Abstract_Concurrent.md)
   - [LifeTime](docs/zh/Rust/Abstract_Lifetime.md)
   - [MPSC/MPMC](docs/zh/Rust/Std_MPMC.md)
   - [Option&Result](docs/zh/Rust/Std_Option&Result.md)
