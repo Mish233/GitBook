@@ -1,5 +1,5 @@
 # README
-> Email：ffmg21XXX9@outlook.com  
+> Email：ffmg2165348339@outlook.com  
 
 欢迎来到我的GitBook，我的（部分）文章向外界公开的少数站点之一  
 理论来讲，你不应当通过任何的搜索引擎查询到我的文章
